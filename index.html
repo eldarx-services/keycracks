@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EldarX KeyCracks</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #0f0f0f;
+            font-family: 'Inter', sans-serif;
+            color: #eaeaea;
+            display: flex;
+            justify-content: center;
+        }
+
+        .wrapper {
+            width: 90%;
+            max-width: 900px;
+            padding: 40px 0;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            background-color: #161616;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .section h2 {
+            margin: 0 0 14px 0;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .code-box {
+            background-color: #0b0b0b;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #222;
+        }
+
+        pre {
+            margin: 0;
+            font-family: Consolas, monospace;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+            color: #dcdcdc;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <h1>EldarX KeyCracks</h1>
+
+
+    <div class="section">
+        <h2>Trixo</h2>
+        <div class="code-box">
+            <pre id="code1">Loading…</pre>
+        </div>
+    </div>
+
+
+    <div class="section">
+        <h2>More Keys soon</h2>
+        <div class="code-box">
+            <pre id="code2">Loading until update…</pre>
+        </div>
+    </div>
+
+
+    <div class="footer">
+        © EldarX
+    </div>
+</div>
+
+<script>
+
+function loadPastebin(id, url) {
+    const proxies = [
+        "https://api.allorigins.win/raw?url=",
+        "https://cors.isomorphic-git.org/",
+        "https://corsproxy.io/?"
+    ];
+
+    let i = 0;
+
+    function tryFetch() {
+        if (i >= proxies.length) {
+            document.getElementById(id).textContent = "Fehler beim Laden.";
+            return;
+        }
+
+        fetch(proxies[i] + encodeURIComponent(url))
+            .then(r => r.ok ? r.text() : Promise.reject())
+            .then(t => document.getElementById(id).textContent = t)
+            .catch(() => {
+                i++;
+                tryFetch();
+            });
+    }
+
+    tryFetch();
+
+}
+
+
+    loadPastebin("code1", "https://pastebin.com/raw/U0yhWuHf");
+    loadPastebin("code2", "");
+</script>
+
+</body>
+</html>
